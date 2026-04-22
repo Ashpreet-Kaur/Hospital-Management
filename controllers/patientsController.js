@@ -4,11 +4,11 @@ const Patient = require('../models/patient');
 exports.getAllPatients = (req, res) => {
   Patient.find({})
     .then(patients => {
-      res.json(patients);
+      res.render('patients/index', { title: 'Patients', patients });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
@@ -19,13 +19,13 @@ exports.getPatientById = (req, res) => {
   Patient.findById(id)
     .then(patient => {
       if (!patient) {
-        return res.status(404).json({ message: 'Patient not found' });
+        return res.status(404).render('error', { message: 'Patient not found' });
       }
-      res.json(patient);
+      res.render('patients/show', { title: patient.name, patient });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 

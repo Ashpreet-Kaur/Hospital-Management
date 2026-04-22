@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: 'News & Updates' }) %>
+
+<section class="page-header">
+  <h1>News &amp; Updates</h1>
+  <p>Stay informed with the latest news and health tips from CarePoint Hospital.</p>
+</section>
+
+<section class="section">
+  <% if (news && news.length > 0) { %>
+    <div class="news-grid">
+      <% news.forEach(article => { %>
+        <div class="news-card">
+          <% if (article.relatedImages && article.relatedImages.length > 0) { %>
+            <div class="news-image-placeholder">&#128248;</div>
+          <% } %>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><%= article.author %></span>
+              <span><%= article.publicationDate ? new Date(article.publicationDate).toLocaleDateString() : '' %></span>
+            </div>
+            <h3><%= article.title %></h3>
+            <p><%= article.description ? article.description.substring(0, 150) + (article.description.length > 150 ? '...' : '') : '' %></p>
+            <a href="/news/<%= article._id %>" class="btn btn-outline">Read More</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No news articles available at this time.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

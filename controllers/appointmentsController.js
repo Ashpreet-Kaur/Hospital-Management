@@ -1,4 +1,5 @@
 const Appointment = require('../models/appointment');
+const Doctor = require('../models/doctor');
 
 // Controller method for fetching all appointments
 exports.getAllAppointments = (req, res) => {
@@ -6,11 +7,23 @@ exports.getAllAppointments = (req, res) => {
     .populate('doctor')
     .populate('patient')
     .then(appointments => {
-      res.json(appointments);
+      res.render('appointments/index', { title: 'Appointments', appointments });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
+    });
+};
+
+// Controller method for rendering the new appointment form
+exports.getNewAppointmentForm = (req, res) => {
+  Doctor.find({})
+    .then(doctors => {
+      res.render('appointments/new', { title: 'Book Appointment', doctors, success: false, error: null });
+    })
+    .catch(err => {
+      console.error(err);
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
@@ -45,12 +58,12 @@ exports.createAppointment = (req, res) => {
   });
 
   newAppointment.save()
-    .then(appointment => {
-      res.status(201).json(appointment);
+    .then(() => {
+      res.redirect('/appointments');
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 

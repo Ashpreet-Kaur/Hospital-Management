@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: 'Appointments' }) %>
+
+<section class="page-header">
+  <h1>Appointments</h1>
+  <p>All scheduled appointments at CarePoint Hospital.</p>
+</section>
+
+<section class="section">
+  <div class="section-actions">
+    <a href="/appointments/new" class="btn btn-primary">+ New Appointment</a>
+  </div>
+  <% if (appointments && appointments.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% appointments.forEach(appt => { %>
+            <tr>
+              <td><%= appt.doctor ? appt.doctor.name : 'N/A' %></td>
+              <td><%= appt.patient ? appt.patient.name : 'N/A' %></td>
+              <td><%= appt.appointmentDateTime ? new Date(appt.appointmentDateTime).toLocaleString() : 'N/A' %></td>
+              <td><span class="badge badge-<%= appt.status %>"><%= appt.status %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No appointments found.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

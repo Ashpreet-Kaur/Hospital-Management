@@ -1,5 +1,10 @@
 const Contact = require('../models/contact');
 
+// Controller method for rendering the contact page
+exports.getContactPage = (req, res) => {
+  res.render('contact/index', { title: 'Contact Us', success: false, error: null });
+};
+
 // Controller method for handling contact form submissions
 exports.submitContactForm = (req, res) => {
   const { name, email, phoneNumber, message } = req.body;
@@ -12,23 +17,11 @@ exports.submitContactForm = (req, res) => {
   });
 
   newContact.save()
-    .then(contact => {
-      res.status(201).json(contact);
+    .then(() => {
+      res.render('contact/index', { title: 'Contact Us', success: true, error: null });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
-    });
-};
-
-// Controller method for fetching all contact submissions
-exports.getAllContactSubmissions = (req, res) => {
-  Contact.find({})
-    .then(submissions => {
-      res.json(submissions);
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
+      res.render('contact/index', { title: 'Contact Us', success: false, error: 'Failed to send your message. Please try again.' });
     });
 };

@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: service.name }) %>
+
+<section class="page-header">
+  <h1><%= service.name %></h1>
+</section>
+
+<section class="section">
+  <div class="detail-card">
+    <div class="detail-info">
+      <h2><%= service.name %></h2>
+      <% if (service.description) { %>
+        <p class="detail-description"><%= service.description %></p>
+      <% } %>
+      <div class="detail-actions">
+        <a href="/appointments/new" class="btn btn-primary">Book Appointment</a>
+        <a href="/services" class="btn btn-outline">Back to Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

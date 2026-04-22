@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title: 'Book an Appointment' }) %>
+
+<section class="page-header">
+  <h1>Book an Appointment</h1>
+  <p>Fill in the form below and we will confirm your appointment shortly.</p>
+</section>
+
+<section class="section">
+  <div class="form-card form-card-centered">
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success">Your appointment request has been submitted successfully!</div>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form action="/appointments" method="POST">
+      <div class="form-group">
+        <label for="doctor">Doctor</label>
+        <select id="doctor" name="doctor" required>
+          <option value="">-- Select a Doctor --</option>
+          <% if (typeof doctors !== 'undefined') { %>
+            <% doctors.forEach(doc => { %>
+              <option value="<%= doc._id %>"><%= doc.name %> (<%= Array.isArray(doc.specialties) ? doc.specialties.join(', ') : doc.specialties %>)</option>
+            <% }) %>
+          <% } %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="patient">Patient Name</label>
+        <input type="text" id="patient" name="patientName" placeholder="Full name" required />
+      </div>
+      <div class="form-group">
+        <label for="appointmentDateTime">Appointment Date &amp; Time</label>
+        <input type="datetime-local" id="appointmentDateTime" name="appointmentDateTime" required />
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Request Appointment</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

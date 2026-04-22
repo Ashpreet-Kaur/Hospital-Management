@@ -4,11 +4,11 @@ const News = require('../models/news');
 exports.getAllNews = (req, res) => {
   News.find({})
     .then(news => {
-      res.json(news);
+      res.render('news/index', { title: 'News & Updates', news });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
@@ -17,15 +17,15 @@ exports.getNewsById = (req, res) => {
   const { id } = req.params;
 
   News.findById(id)
-    .then(news => {
-      if (!news) {
-        return res.status(404).json({ message: 'News article not found' });
+    .then(article => {
+      if (!article) {
+        return res.status(404).render('error', { message: 'News article not found' });
       }
-      res.json(news);
+      res.render('news/show', { title: article.title, article });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 

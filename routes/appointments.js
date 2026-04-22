@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 const appointmentsController = require('../controllers/appointmentsController');
 
+// Route for the new appointment form
+router.get('/new', appointmentsController.getNewAppointmentForm);
+
 // Route for fetching all appointments
 router.get('/', appointmentsController.getAllAppointments);
 

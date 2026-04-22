@@ -1,0 +1,69 @@
+<%- include('../partials/header', { title: 'Contact Us' }) %>
+
+<section class="page-header">
+  <h1>Contact Us</h1>
+  <p>We're here to help. Reach out to us anytime.</p>
+</section>
+
+<section class="section">
+  <div class="two-col">
+    <!-- Contact Form -->
+    <div class="form-card">
+      <h2>Send Us a Message</h2>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success">Your message has been sent. We will get back to you shortly.</div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <form action="/contact" method="POST">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="How can we help you?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <h2>Get in Touch</h2>
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <h4>Address</h4>
+          <p>123 Health Avenue, Medical City, MC 45678</p>
+        </div>
+        <div class="contact-info-item">
+          <h4>Phone</h4>
+          <p>+1 (800) 123-4567</p>
+          <p>Emergency: +1 (800) 911-0000</p>
+        </div>
+        <div class="contact-info-item">
+          <h4>Email</h4>
+          <p>info@carepointhosp.com</p>
+          <p>appointments@carepointhosp.com</p>
+        </div>
+        <div class="contact-info-item">
+          <h4>Hours</h4>
+          <p>Mon – Fri: 8:00 AM – 8:00 PM</p>
+          <p>Sat – Sun: 9:00 AM – 5:00 PM</p>
+          <p>Emergency: 24 / 7</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

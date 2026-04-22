@@ -4,11 +4,11 @@ const Doctor = require('../models/doctor');
 exports.getAllDoctors = (req, res) => {
   Doctor.find({})
     .then(doctors => {
-      res.json(doctors);
+      res.render('doctors/index', { title: 'Our Doctors', doctors });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
@@ -19,13 +19,13 @@ exports.getDoctorById = (req, res) => {
   Doctor.findById(id)
     .then(doctor => {
       if (!doctor) {
-        return res.status(404).json({ message: 'Doctor not found' });
+        return res.status(404).render('error', { message: 'Doctor not found' });
       }
-      res.json(doctor);
+      res.render('doctors/show', { title: doctor.name, doctor });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 

@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: 'Patients' }) %>
+
+<section class="page-header">
+  <h1>Patient Records</h1>
+  <p>Manage and view patient information.</p>
+</section>
+
+<section class="section">
+  <% if (patients && patients.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Contact</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% patients.forEach(patient => { %>
+            <tr>
+              <td><%= patient.name %></td>
+              <td><%= patient.age || 'N/A' %></td>
+              <td><%= patient.gender || 'N/A' %></td>
+              <td><%= patient.contactInformation || 'N/A' %></td>
+              <td><a href="/patients/<%= patient._id %>" class="btn btn-outline btn-sm">View</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No patient records found.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

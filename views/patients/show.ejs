@@ -1,0 +1,53 @@
+<%- include('../partials/header', { title: patient.name }) %>
+
+<section class="page-header">
+  <h1><%= patient.name %></h1>
+  <p>Patient Profile</p>
+</section>
+
+<section class="section">
+  <div class="detail-card">
+    <div class="detail-avatar">&#128100;</div>
+    <div class="detail-info">
+      <h2><%= patient.name %></h2>
+
+      <% if (patient.age) { %>
+        <div class="detail-row">
+          <span class="detail-label">Age:</span>
+          <span><%= patient.age %></span>
+        </div>
+      <% } %>
+      <% if (patient.gender) { %>
+        <div class="detail-row">
+          <span class="detail-label">Gender:</span>
+          <span><%= patient.gender %></span>
+        </div>
+      <% } %>
+      <% if (patient.contactInformation) { %>
+        <div class="detail-row">
+          <span class="detail-label">Contact:</span>
+          <span><%= patient.contactInformation %></span>
+        </div>
+      <% } %>
+      <% if (patient.medicalHistory) { %>
+        <div class="detail-row">
+          <span class="detail-label">Medical History:</span>
+          <span><%= patient.medicalHistory %></span>
+        </div>
+      <% } %>
+      <% if (patient.insuranceDetails) { %>
+        <div class="detail-row">
+          <span class="detail-label">Insurance:</span>
+          <span><%= patient.insuranceDetails %></span>
+        </div>
+      <% } %>
+
+      <div class="detail-actions">
+        <a href="/appointments/new" class="btn btn-primary">Book Appointment</a>
+        <a href="/patients" class="btn btn-outline">Back to Patients</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

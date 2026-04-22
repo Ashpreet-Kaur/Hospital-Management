@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Our Doctors' }) %>
+
+<section class="page-header">
+  <h1>Our Doctors</h1>
+  <p>Meet our team of experienced and dedicated medical professionals.</p>
+</section>
+
+<section class="section">
+  <% if (doctors && doctors.length > 0) { %>
+    <div class="card-grid">
+      <% doctors.forEach(doctor => { %>
+        <div class="card doctor-card">
+          <div class="doctor-avatar">&#128084;</div>
+          <h3><%= doctor.name %></h3>
+          <% if (doctor.specialties && doctor.specialties.length > 0) { %>
+            <p class="specialty"><%= Array.isArray(doctor.specialties) ? doctor.specialties.join(', ') : doctor.specialties %></p>
+          <% } %>
+          <% if (doctor.experience) { %>
+            <p class="experience"><%= doctor.experience %> years of experience</p>
+          <% } %>
+          <a href="/doctors/<%= doctor._id %>" class="btn btn-outline">View Profile</a>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No doctors found at this time. Please check back later.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

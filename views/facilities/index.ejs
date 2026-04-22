@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Facilities' }) %>
+
+<section class="page-header">
+  <h1>Our Facilities</h1>
+  <p>State-of-the-art infrastructure designed for your comfort and safety.</p>
+</section>
+
+<section class="section">
+  <% if (facilities && facilities.length > 0) { %>
+    <div class="card-grid">
+      <% facilities.forEach(facility => { %>
+        <div class="card">
+          <div class="card-icon">&#127973;</div>
+          <h3><%= facility.name %></h3>
+          <% if (facility.description) { %>
+            <p><%= facility.description %></p>
+          <% } %>
+          <% if (facility.location) { %>
+            <p class="location">&#128205; <%= facility.location %></p>
+          <% } %>
+          <a href="/facilities/<%= facility._id %>" class="btn btn-outline">View Details</a>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No facilities listed at this time. Please check back later.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

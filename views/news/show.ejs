@@ -1,0 +1,32 @@
+<%- include('../partials/header', { title: article.title }) %>
+
+<section class="page-header">
+  <h1><%= article.title %></h1>
+  <div class="news-meta">
+    <span>By <%= article.author %></span>
+    <span><%= article.publicationDate ? new Date(article.publicationDate).toLocaleDateString() : '' %></span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="article-card">
+    <div class="article-body">
+      <p><%= article.description %></p>
+      <% if (article.relatedImages && article.relatedImages.length > 0) { %>
+        <div class="article-images">
+          <h4>Related Images</h4>
+          <div class="image-list">
+            <% article.relatedImages.forEach(img => { %>
+              <span class="image-tag">&#128248; <%= img %></span>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+    <div class="detail-actions">
+      <a href="/news" class="btn btn-outline">Back to News</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

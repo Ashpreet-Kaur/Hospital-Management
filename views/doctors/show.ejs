@@ -1,0 +1,52 @@
+<%- include('../partials/header', { title: doctor.name }) %>
+
+<section class="page-header">
+  <h1><%= doctor.name %></h1>
+  <% if (doctor.specialties) { %>
+    <p><%= Array.isArray(doctor.specialties) ? doctor.specialties.join(', ') : doctor.specialties %></p>
+  <% } %>
+</section>
+
+<section class="section">
+  <div class="detail-card">
+    <div class="detail-avatar">&#128084;</div>
+    <div class="detail-info">
+      <h2><%= doctor.name %></h2>
+
+      <% if (doctor.specialties && doctor.specialties.length > 0) { %>
+        <div class="detail-row">
+          <span class="detail-label">Specialties:</span>
+          <span><%= Array.isArray(doctor.specialties) ? doctor.specialties.join(', ') : doctor.specialties %></span>
+        </div>
+      <% } %>
+
+      <% if (doctor.qualifications && doctor.qualifications.length > 0) { %>
+        <div class="detail-row">
+          <span class="detail-label">Qualifications:</span>
+          <span><%= Array.isArray(doctor.qualifications) ? doctor.qualifications.join(', ') : doctor.qualifications %></span>
+        </div>
+      <% } %>
+
+      <% if (doctor.experience) { %>
+        <div class="detail-row">
+          <span class="detail-label">Experience:</span>
+          <span><%= doctor.experience %> years</span>
+        </div>
+      <% } %>
+
+      <% if (doctor.contactInformation) { %>
+        <div class="detail-row">
+          <span class="detail-label">Contact:</span>
+          <span><%= doctor.contactInformation %></span>
+        </div>
+      <% } %>
+
+      <div class="detail-actions">
+        <a href="/appointments/new" class="btn btn-primary">Book Appointment</a>
+        <a href="/doctors" class="btn btn-outline">Back to Doctors</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

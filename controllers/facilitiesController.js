@@ -4,11 +4,11 @@ const Facility = require('../models/facility');
 exports.getAllFacilities = (req, res) => {
   Facility.find({})
     .then(facilities => {
-      res.json(facilities);
+      res.render('facilities/index', { title: 'Facilities', facilities });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
@@ -19,13 +19,13 @@ exports.getFacilityById = (req, res) => {
   Facility.findById(id)
     .then(facility => {
       if (!facility) {
-        return res.status(404).json({ message: 'Facility not found' });
+        return res.status(404).render('error', { message: 'Facility not found' });
       }
-      res.json(facility);
+      res.render('facilities/show', { title: facility.name, facility });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 

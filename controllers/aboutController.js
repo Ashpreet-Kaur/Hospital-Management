@@ -2,8 +2,7 @@
 
 // Controller method for the about page
 exports.getAboutPage = (req, res) => {
-  // Logic to fetch any necessary data or render the appropriate view
-  res.render('about/aboutPage');
+  res.render('about/index', { title: 'About Us' });
 };
 
 // Controller method for fetching hospital history

@@ -4,11 +4,11 @@ const Service = require('../models/service');
 exports.getAllServices = (req, res) => {
   Service.find({})
     .then(services => {
-      res.json(services);
+      res.render('services/index', { title: 'Our Services', services });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
@@ -19,13 +19,13 @@ exports.getServiceById = (req, res) => {
   Service.findById(id)
     .then(service => {
       if (!service) {
-        return res.status(404).json({ message: 'Service not found' });
+        return res.status(404).render('error', { message: 'Service not found' });
       }
-      res.json(service);
+      res.render('services/show', { title: service.name, service });
     })
     .catch(err => {
       console.error(err);
-      res.status(500).send('An error occurred');
+      res.status(500).render('error', { message: 'An error occurred' });
     });
 };
 
