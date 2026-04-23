@@ -1,0 +1,55 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2><%= patient ? 'Edit Patient' : 'Add Patient' %></h2>
+    <a href="/admin/patients" class="btn btn-outline">&#8592; Back to Patients</a>
+  </div>
+  <div class="form-card">
+    <form action="<%= action %>" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" value="<%= patient ? patient.name : '' %>" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="0" max="150"
+            value="<%= patient ? patient.age || '' : '' %>" />
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option value="">-- Select --</option>
+            <option value="Male"   <%= patient && patient.gender === 'Male'   ? 'selected' : '' %>>Male</option>
+            <option value="Female" <%= patient && patient.gender === 'Female' ? 'selected' : '' %>>Female</option>
+            <option value="Other"  <%= patient && patient.gender === 'Other'  ? 'selected' : '' %>>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="contactInformation">Contact Information</label>
+        <input type="text" id="contactInformation" name="contactInformation"
+          value="<%= patient ? patient.contactInformation || '' : '' %>"
+          placeholder="Phone or email" />
+      </div>
+      <div class="form-group">
+        <label for="medicalHistory">Medical History</label>
+        <textarea id="medicalHistory" name="medicalHistory" rows="4"
+          placeholder="Known conditions, past surgeries, allergies..."><%= patient ? patient.medicalHistory || '' : '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label for="insuranceDetails">Insurance Details</label>
+        <input type="text" id="insuranceDetails" name="insuranceDetails"
+          value="<%= patient ? patient.insuranceDetails || '' : '' %>"
+          placeholder="Provider, policy number..." />
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= patient ? 'Update Patient' : 'Add Patient' %></button>
+        <a href="/admin/patients" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/adminFooter') %>

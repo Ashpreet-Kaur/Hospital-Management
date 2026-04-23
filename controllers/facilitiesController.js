@@ -1,89 +1,63 @@
-const Facility = require('../models/facility');
+const { Facility } = require('../models/index');
 
-// Controller method for fetching all facilities
-exports.getAllFacilities = (req, res) => {
-  Facility.find({})
-    .then(facilities => {
-      res.render('facilities/index', { title: 'Facilities', facilities });
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).render('error', { message: 'An error occurred' });
-    });
+// Fetch all facilities
+exports.getAllFacilities = async (req, res) => {
+  try {
+    const facilities = await Facility.findAll();
+    res.render('facilities/index', { title: 'Facilities', facilities });
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'An error occurred' });
+  }
 };
 
-// Controller method for fetching a single facility by ID
-exports.getFacilityById = (req, res) => {
-  const { id } = req.params;
-
-  Facility.findById(id)
-    .then(facility => {
-      if (!facility) {
-        return res.status(404).render('error', { message: 'Facility not found' });
-      }
-      res.render('facilities/show', { title: facility.name, facility });
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).render('error', { message: 'An error occurred' });
-    });
+// Fetch a single facility by ID
+exports.getFacilityById = async (req, res) => {
+  try {
+    const facility = await Facility.findByPk(req.params.id);
+    if (!facility) return res.status(404).render('error', { message: 'Facility not found' });
+    res.render('facilities/show', { title: facility.name, facility });
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'An error occurred' });
+  }
 };
 
-// Controller method for creating a new facility
-exports.createFacility = (req, res) => {
-  const { name, description, location } = req.body;
-
-  const newFacility = new Facility({
-    name,
-    description,
-    location
-  });
-
-  newFacility.save()
-    .then(facility => {
-      res.status(201).json(facility);
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
-    });
+// Create a new facility
+exports.createFacility = async (req, res) => {
+  try {
+    const { name, description, location, capacity, available, imageUrl } = req.body;
+    await Facility.create({ name, description, location, capacity, available, imageUrl });
+    res.redirect('/facilities');
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'An error occurred' });
+  }
 };
 
-// Controller method for updating a facility
-exports.updateFacility = (req, res) => {
-  const { id } = req.params;
-  const { name, description, location } = req.body;
-
-  Facility.findByIdAndUpdate(id, {
-    name,
-    description,
-    location
-  }, { new: true })
-    .then(facility => {
-      if (!facility) {
-        return res.status(404).json({ message: 'Facility not found' });
-      }
-      res.json(facility);
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
-    });
+// Update a facility
+exports.updateFacility = async (req, res) => {
+  try {
+    const { name, description, location, capacity, available, imageUrl } = req.body;
+    const [updated] = await Facility.update(
+      { name, description, location, capacity, available, imageUrl },
+      { where: { id: req.params.id } }
+    );
+    if (!updated) return res.status(404).json({ message: 'Facility not found' });
+    res.json({ message: 'Facility updated' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('An error occurred');
+  }
 };
 
-// Controller method for deleting a facility
-exports.deleteFacility = (req, res) => {
-  const { id } = req.params;
-
-  Facility.findByIdAndRemove(id)
-    .then(facility => {
-      if (!facility) {
-        return res.status(404).json({ message: 'Facility not found' });
-      }
-      res.json({ message: 'Facility deleted successfully' });
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
-    });
+// Delete a facility
+exports.deleteFacility = async (req, res) => {
+  try {
+    await Facility.destroy({ where: { id: req.params.id } });
+    res.json({ message: 'Facility deleted successfully' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('An error occurred');
+  }
 };

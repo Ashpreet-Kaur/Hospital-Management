@@ -25,7 +25,7 @@
               <td><%= patient.age || 'N/A' %></td>
               <td><%= patient.gender || 'N/A' %></td>
               <td><%= patient.contactInformation || 'N/A' %></td>
-              <td><a href="/patients/<%= patient._id %>" class="btn btn-outline btn-sm">View</a></td>
+              <td><a href="/patients/<%= patient.id %>" class="btn btn-outline btn-sm">View</a></td>
             </tr>
           <% }) %>
         </tbody>

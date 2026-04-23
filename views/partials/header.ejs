@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= typeof title !== 'undefined' ? title + ' | CarePoint Hospital' : 'CarePoint Hospital' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -16,10 +19,16 @@
       <li><a href="/about">About</a></li>
       <li><a href="/doctors">Doctors</a></li>
       <li><a href="/services">Services</a></li>
-      <li><a href="/facilities">Facilities</a></li>
       <li><a href="/news">News</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="/appointments/new" class="btn-nav">Book Appointment</a></li>
+      <% if (isPatientLoggedIn) { %>
+        <li><a href="/account/dashboard">My Dashboard</a></li>
+        <li><a href="/appointments/new" class="btn-nav">Book Appointment</a></li>
+        <li><a href="/account/logout">Logout</a></li>
+      <% } else { %>
+        <li><a href="/account/login">Login</a></li>
+        <li><a href="/account/register" class="btn-nav">Register</a></li>
+      <% } %>
     </ul>
   </nav>
   <main class="container">

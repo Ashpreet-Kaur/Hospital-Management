@@ -2,11 +2,12 @@
 
 <section class="page-header">
   <h1>Book an Appointment</h1>
-  <p>Fill in the form below and we will confirm your appointment shortly.</p>
+  <p>Choose your doctor and preferred time. Your request will be submitted as pending review.</p>
 </section>
 
 <section class="section">
   <div class="form-card form-card-centered">
+    <% const safeFormData = (typeof formData !== 'undefined' && formData) ? formData : {}; %>
     <% if (typeof success !== 'undefined' && success) { %>
       <div class="alert alert-success">Your appointment request has been submitted successfully!</div>
     <% } %>
@@ -15,30 +16,22 @@
     <% } %>
     <form action="/appointments" method="POST">
       <div class="form-group">
-        <label for="doctor">Doctor</label>
-        <select id="doctor" name="doctor" required>
+        <label for="DoctorId">Doctor</label>
+        <select id="DoctorId" name="DoctorId" required>
           <option value="">-- Select a Doctor --</option>
           <% if (typeof doctors !== 'undefined') { %>
             <% doctors.forEach(doc => { %>
-              <option value="<%= doc._id %>"><%= doc.name %> (<%= Array.isArray(doc.specialties) ? doc.specialties.join(', ') : doc.specialties %>)</option>
+              <option value="<%= doc.id %>" <%= String(safeFormData.DoctorId || '') === String(doc.id) ? 'selected' : '' %>><%= doc.name %> (<%= Array.isArray(doc.specialties) ? doc.specialties.join(', ') : doc.specialties %>)</option>
             <% }) %>
           <% } %>
         </select>
       </div>
       <div class="form-group">
-        <label for="patient">Patient Name</label>
-        <input type="text" id="patient" name="patientName" placeholder="Full name" required />
-      </div>
-      <div class="form-group">
         <label for="appointmentDateTime">Appointment Date &amp; Time</label>
-        <input type="datetime-local" id="appointmentDateTime" name="appointmentDateTime" required />
+        <input type="datetime-local" id="appointmentDateTime" name="appointmentDateTime" required value="<%= safeFormData.appointmentDateTime || '' %>" />
       </div>
       <div class="form-group">
-        <label for="status">Status</label>
-        <select id="status" name="status">
-          <option value="pending">Pending</option>
-          <option value="confirmed">Confirmed</option>
-        </select>
+        <p class="muted">Status is automatically set to <strong>pending</strong>. You can track updates in your dashboard.</p>
       </div>
       <button type="submit" class="btn btn-primary btn-full">Request Appointment</button>
     </form>

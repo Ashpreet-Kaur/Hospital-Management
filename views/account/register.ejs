@@ -1,0 +1,58 @@
+<%- include('../partials/header', { title: 'Create Account' }) %>
+
+<section class="page-header">
+  <h1>Create Patient Account</h1>
+  <p>Register once to book appointments and track your appointment history.</p>
+</section>
+
+<section class="section">
+  <div class="form-card form-card-centered">
+    <% const data = (typeof formData !== 'undefined' && formData) ? formData : {}; %>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/account/register" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required value="<%= data.name || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required value="<%= data.email || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6" />
+      </div>
+
+      <div class="form-group">
+        <label for="contactInformation">Contact Number</label>
+        <input type="text" id="contactInformation" name="contactInformation" required value="<%= data.contactInformation || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age (optional)</label>
+        <input type="number" id="age" name="age" min="0" max="120" value="<%= data.age || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender (optional)</label>
+        <select id="gender" name="gender">
+          <option value="">-- Select Gender --</option>
+          <option value="Male" <%= data.gender === 'Male' ? 'selected' : '' %>>Male</option>
+          <option value="Female" <%= data.gender === 'Female' ? 'selected' : '' %>>Female</option>
+          <option value="Other" <%= data.gender === 'Other' ? 'selected' : '' %>>Other</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+
+    <p class="text-center" style="margin-top:16px;">Already have an account? <a href="/account/login">Login</a></p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

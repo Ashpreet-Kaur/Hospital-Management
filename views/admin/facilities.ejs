@@ -1,0 +1,45 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Facilities</h2>
+    <a href="/admin/facilities/new" class="btn btn-primary">+ Add Facility</a>
+  </div>
+  <% if (facilities.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Capacity</th>
+            <th>Available</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% facilities.forEach(f => { %>
+            <tr>
+              <td><%= f.name %></td>
+              <td><%= f.location || '—' %></td>
+              <td><%= f.capacity || '—' %></td>
+              <td><span class="badge badge-<%= f.available ? 'success' : 'danger' %>"><%= f.available ? 'Yes' : 'No' %></span></td>
+              <td><%= f.description ? f.description.substring(0, 80) + (f.description.length > 80 ? '...' : '') : '—' %></td>
+              <td class="action-cell">
+                <a href="/admin/facilities/<%= f.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                <form action="/admin/facilities/<%= f.id %>/delete" method="POST" onsubmit="return confirm('Delete this facility?')" style="display:inline">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No facilities found. <a href="/admin/facilities/new">Add the first facility</a>.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>

@@ -14,10 +14,10 @@
       <p><%= article.description %></p>
       <% if (article.relatedImages && article.relatedImages.length > 0) { %>
         <div class="article-images">
-          <h4>Related Images</h4>
-          <div class="image-list">
+          <h4>Gallery</h4>
+          <div class="image-gallery">
             <% article.relatedImages.forEach(img => { %>
-              <span class="image-tag">&#128248; <%= img %></span>
+              <img src="<%= img %>" alt="Related image for <%= article.title %>" />
             <% }) %>
           </div>
         </div>

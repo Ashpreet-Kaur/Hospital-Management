@@ -1,0 +1,49 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Appointments</h2>
+  </div>
+  <% if (appointments.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% appointments.forEach(appt => { %>
+            <tr>
+              <td><%= appt.doctor ? appt.doctor.name : 'N/A' %></td>
+              <td><%= appt.patient ? appt.patient.name : 'N/A' %></td>
+              <td><%= appt.appointmentDateTime ? new Date(appt.appointmentDateTime).toLocaleString() : 'N/A' %></td>
+              <td>
+                <form action="/admin/appointments/<%= appt.id %>/status" method="POST" class="inline-form">
+                  <select name="status" onchange="this.form.submit()" class="status-select status-<%= appt.status %>">
+                    <option value="pending"   <%= appt.status === 'pending'   ? 'selected' : '' %>>Pending</option>
+                    <option value="confirmed" <%= appt.status === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+                    <option value="canceled"  <%= appt.status === 'canceled'  ? 'selected' : '' %>>Canceled</option>
+                  </select>
+                </form>
+              </td>
+              <td>
+                <form action="/admin/appointments/<%= appt.id %>/delete" method="POST" onsubmit="return confirm('Delete this appointment?')">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No appointments found.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>

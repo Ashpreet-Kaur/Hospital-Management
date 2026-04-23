@@ -1,34 +1,31 @@
-// models/facility.js
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const mongoose = require('mongoose');
-
-const facilitySchema = new mongoose.Schema({
+const Facility = sequelize.define('Facility', {
   name: {
-    type: String,
-    required: true,
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   description: {
-    type: String,
-    required: true,
+    type: DataTypes.TEXT,
+    allowNull: true,
   },
   location: {
-    type: String,
-    required: true,
+    type: DataTypes.STRING,
+    allowNull: true,
   },
   capacity: {
-    type: Number,
-    required: true,
+    type: DataTypes.INTEGER,
+    allowNull: true,
   },
   available: {
-    type: Boolean,
-    default: true,
+    type: DataTypes.BOOLEAN,
+    defaultValue: true,
   },
   imageUrl: {
-    type: String,
-    required: true,
+    type: DataTypes.STRING,
+    allowNull: true,
   },
 });
-
-const Facility = mongoose.model('Facility', facilitySchema);
 
 module.exports = Facility;

@@ -1,0 +1,46 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2><%= article ? 'Edit News Article' : 'Add News Article' %></h2>
+    <a href="/admin/news" class="btn btn-outline">&#8592; Back to News</a>
+  </div>
+  <div class="form-card">
+    <form action="<%= action %>" method="POST">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" value="<%= article ? article.title : '' %>" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input type="text" id="author" name="author"
+            value="<%= article ? article.author || '' : '' %>"
+            placeholder="Author name" />
+        </div>
+        <div class="form-group">
+          <label for="publicationDate">Publication Date</label>
+          <input type="date" id="publicationDate" name="publicationDate"
+            value="<%= article && article.publicationDate ? new Date(article.publicationDate).toISOString().split('T')[0] : '' %>" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="description">Content *</label>
+        <textarea id="description" name="description" rows="8" required
+          placeholder="Write the news article content here..."><%= article ? article.description || '' : '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label for="relatedImages">Image URLs <span class="form-hint">(comma-separated)</span></label>
+        <input type="text" id="relatedImages" name="relatedImages"
+          value="<%= article && Array.isArray(article.relatedImages) ? article.relatedImages.join(', ') : (article ? article.relatedImages || '' : '') %>"
+          placeholder="https://img1.jpg, https://img2.jpg" />
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= article ? 'Update Article' : 'Publish Article' %></button>
+        <a href="/admin/news" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/adminFooter') %>

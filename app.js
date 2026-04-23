@@ -1,7 +1,8 @@
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 const app = express();
-const connectDB = require('./config/db'); 
+const { connectDB } = require('./config/db');
 
 // Set up view engine
 app.set('view engine', 'ejs');
@@ -11,6 +12,12 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'carepoint_admin_secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 1000 * 60 * 60 * 2 } // 2 hours
+}));
 
 // Import routes
 const indexRoute = require('./routes/index');
@@ -19,10 +26,16 @@ const servicesRouter = require('./routes/services');
 const appointmentsRouter = require('./routes/appointments');
 const aboutRouter = require('./routes/about');
 const contactRouter = require('./routes/contact');
-const facilitiesRouter = require('./routes/facilities');
 const newsRouter = require('./routes/news');
 const patientsRouter = require('./routes/patients');
-// Import other route files as needed
+const adminRouter = require('./routes/admin');
+const accountRouter = require('./routes/account');
+
+app.use((req, res, next) => {
+  res.locals.isPatientLoggedIn = !!(req.session && req.session.patientId);
+  res.locals.currentPatientName = req.session ? req.session.patientName : null;
+  next();
+});
 
 // Set up routes
 app.use('/', indexRoute);
@@ -31,9 +44,10 @@ app.use('/services', servicesRouter);
 app.use('/appointments', appointmentsRouter);
 app.use('/about', aboutRouter);
 app.use('/contact', contactRouter);
-app.use('/facilities', facilitiesRouter);
 app.use('/news', newsRouter);
 app.use('/patients', patientsRouter);
+app.use('/admin', adminRouter);
+app.use('/account', accountRouter);
 
 // 404 handler
 app.use((req, res) => {

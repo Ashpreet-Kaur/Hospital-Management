@@ -1,0 +1,70 @@
+-- MySQL dump 10.13  Distrib 8.0.41, for Win64 (x86_64)
+--
+-- Host: localhost    Database: hospitaldb
+-- ------------------------------------------------------
+-- Server version	8.0.41
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `appointments`
+--
+
+DROP TABLE IF EXISTS `appointments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `appointments` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `appointmentDateTime` datetime NOT NULL,
+  `status` enum('pending','confirmed','canceled') DEFAULT 'pending',
+  `createdAt` datetime NOT NULL,
+  `updatedAt` datetime NOT NULL,
+  `DoctorId` int DEFAULT NULL,
+  `PatientId` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `DoctorId` (`DoctorId`),
+  KEY `PatientId` (`PatientId`),
+  CONSTRAINT `appointments_ibfk_1` FOREIGN KEY (`DoctorId`) REFERENCES `doctors` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_10` FOREIGN KEY (`PatientId`) REFERENCES `patients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_11` FOREIGN KEY (`DoctorId`) REFERENCES `doctors` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_12` FOREIGN KEY (`PatientId`) REFERENCES `patients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_2` FOREIGN KEY (`PatientId`) REFERENCES `patients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_3` FOREIGN KEY (`DoctorId`) REFERENCES `doctors` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_4` FOREIGN KEY (`PatientId`) REFERENCES `patients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_5` FOREIGN KEY (`DoctorId`) REFERENCES `doctors` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_6` FOREIGN KEY (`PatientId`) REFERENCES `patients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_7` FOREIGN KEY (`DoctorId`) REFERENCES `doctors` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_8` FOREIGN KEY (`PatientId`) REFERENCES `patients` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `appointments_ibfk_9` FOREIGN KEY (`DoctorId`) REFERENCES `doctors` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `appointments`
+--
+
+LOCK TABLES `appointments` WRITE;
+/*!40000 ALTER TABLE `appointments` DISABLE KEYS */;
+INSERT INTO `appointments` VALUES (1,'2026-04-13 04:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',1,1),(2,'2026-04-14 05:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',2,3),(3,'2026-04-15 06:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',3,5),(4,'2026-04-16 07:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',4,7),(5,'2026-04-17 08:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',5,9),(6,'2026-04-18 09:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',6,11),(7,'2026-04-19 10:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',7,13),(8,'2026-04-20 11:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',8,15),(9,'2026-04-21 04:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',9,17),(10,'2026-04-22 05:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',10,19),(11,'2026-04-23 06:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',11,1),(12,'2026-04-24 07:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',12,3),(13,'2026-04-25 08:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',13,5),(14,'2026-04-26 09:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',14,7),(15,'2026-04-27 10:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',15,9),(16,'2026-04-28 11:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',16,11),(17,'2026-04-29 04:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',17,13),(18,'2026-04-30 05:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',18,15),(19,'2026-05-01 06:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',19,17),(20,'2026-05-02 07:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',20,19),(21,'2026-05-03 08:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',1,1),(22,'2026-05-04 09:05:40','pending','2026-04-23 04:05:40','2026-04-23 04:05:40',2,3),(23,'2026-05-05 10:05:40','confirmed','2026-04-23 04:05:40','2026-04-23 04:05:40',3,5),(24,'2026-05-06 11:05:40','canceled','2026-04-23 04:05:40','2026-04-23 04:05:40',4,7),(25,'2026-04-23 18:30:00','confirmed','2026-04-23 04:29:22','2026-04-23 04:31:36',2,21);
+/*!40000 ALTER TABLE `appointments` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-04-23 11:13:46

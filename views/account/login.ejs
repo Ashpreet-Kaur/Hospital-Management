@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: 'Patient Login' }) %>
+
+<section class="page-header">
+  <h1>Patient Login</h1>
+  <p>Log in to manage your appointments and view status updates.</p>
+</section>
+
+<section class="section">
+  <div class="form-card form-card-centered">
+    <% const data = (typeof formData !== 'undefined' && formData) ? formData : {}; %>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/account/login" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required value="<%= data.email || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+
+    <p class="text-center" style="margin-top:16px;">New here? <a href="/account/register">Create an account</a></p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

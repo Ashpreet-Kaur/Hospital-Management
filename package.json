@@ -8,14 +8,17 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon app.js"
+    "start": "nodemon app.js",
+    "seed": "node scripts/seed.js"
   },
   "author": "MayarAmein",
   "license": "ISC",
   "dependencies": {
     "ejs": "^5.0.2",
     "express": "^4.18.2",
-    "mongoose": "^7.2.2"
+    "express-session": "^1.19.0",
+    "mysql2": "^3.22.2",
+    "sequelize": "^6.37.8"
   },
   "devDependencies": {
     "nodemon": "^2.0.22"

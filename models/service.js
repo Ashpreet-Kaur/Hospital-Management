@@ -1,30 +1,27 @@
-// models/service.js
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const mongoose = require('mongoose');
-
-const serviceSchema = new mongoose.Schema({
+const Service = sequelize.define('Service', {
   name: {
-    type: String,
-    required: true,
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   description: {
-    type: String,
-    required: true,
+    type: DataTypes.TEXT,
+    allowNull: false,
   },
   category: {
-    type: String,
-    required: true,
+    type: DataTypes.STRING,
+    allowNull: true,
   },
   price: {
-    type: Number,
-    required: true,
+    type: DataTypes.FLOAT,
+    allowNull: true,
   },
   duration: {
-    type: Number,
-    required: true,
+    type: DataTypes.INTEGER,
+    allowNull: true,
   },
 });
-
-const Service = mongoose.model('Service', serviceSchema);
 
 module.exports = Service;

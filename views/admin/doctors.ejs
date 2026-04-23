@@ -1,0 +1,45 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Doctors</h2>
+    <a href="/admin/doctors/new" class="btn btn-primary">+ Add Doctor</a>
+  </div>
+  <% if (doctors.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Specialties</th>
+            <th>Qualifications</th>
+            <th>Experience</th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% doctors.forEach(doc => { %>
+            <tr>
+              <td><%= doc.name %></td>
+              <td><%= Array.isArray(doc.specialties) ? doc.specialties.join(', ') : doc.specialties %></td>
+              <td><%= doc.qualifications || '—' %></td>
+              <td><%= doc.experience || '—' %></td>
+              <td><%= doc.contactInformation || '—' %></td>
+              <td class="action-cell">
+                <a href="/admin/doctors/<%= doc.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                <form action="/admin/doctors/<%= doc.id %>/delete" method="POST" onsubmit="return confirm('Delete this doctor?')" style="display:inline">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No doctors found. <a href="/admin/doctors/new">Add the first doctor</a>.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>

@@ -1,0 +1,45 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Services</h2>
+    <a href="/admin/services/new" class="btn btn-primary">+ Add Service</a>
+  </div>
+  <% if (services.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Duration</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% services.forEach(s => { %>
+            <tr>
+              <td><%= s.name %></td>
+              <td><%= s.category || '—' %></td>
+              <td><%= s.price ? '$' + s.price : '—' %></td>
+              <td><%= s.duration ? s.duration + ' min' : '—' %></td>
+              <td><%= s.description ? s.description.substring(0, 80) + (s.description.length > 80 ? '...' : '') : '—' %></td>
+              <td class="action-cell">
+                <a href="/admin/services/<%= s.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                <form action="/admin/services/<%= s.id %>/delete" method="POST" onsubmit="return confirm('Delete this service?')" style="display:inline">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No services found. <a href="/admin/services/new">Add the first service</a>.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>

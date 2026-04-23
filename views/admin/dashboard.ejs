@@ -1,0 +1,90 @@
+<%- include('partials/adminHeader') %>
+
+<!-- Stat Cards -->
+<div class="admin-stat-grid">
+  <a href="/admin/appointments" class="admin-stat-card">
+    <div class="stat-icon">&#128197;</div>
+    <div>
+      <div class="stat-number"><%= counts.appointments %></div>
+      <div class="stat-label">Appointments</div>
+    </div>
+  </a>
+  <a href="/admin/doctors" class="admin-stat-card">
+    <div class="stat-icon">&#128084;</div>
+    <div>
+      <div class="stat-number"><%= counts.doctors %></div>
+      <div class="stat-label">Doctors</div>
+    </div>
+  </a>
+  <a href="/admin/patients" class="admin-stat-card">
+    <div class="stat-icon">&#128100;</div>
+    <div>
+      <div class="stat-number"><%= counts.patients %></div>
+      <div class="stat-label">Patients</div>
+    </div>
+  </a>
+  <a href="/admin/services" class="admin-stat-card">
+    <div class="stat-icon">&#43;</div>
+    <div>
+      <div class="stat-number"><%= counts.services %></div>
+      <div class="stat-label">Services</div>
+    </div>
+  </a>
+  <a href="/admin/facilities" class="admin-stat-card">
+    <div class="stat-icon">&#127973;</div>
+    <div>
+      <div class="stat-number"><%= counts.facilities %></div>
+      <div class="stat-label">Facilities</div>
+    </div>
+  </a>
+  <a href="/admin/news" class="admin-stat-card">
+    <div class="stat-icon">&#128240;</div>
+    <div>
+      <div class="stat-number"><%= counts.news %></div>
+      <div class="stat-label">News Articles</div>
+    </div>
+  </a>
+  <a href="/admin/contacts" class="admin-stat-card">
+    <div class="stat-icon">&#128140;</div>
+    <div>
+      <div class="stat-number"><%= counts.contacts %></div>
+      <div class="stat-label">Contact Messages</div>
+    </div>
+  </a>
+</div>
+
+<!-- Recent Appointments -->
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>Recent Appointments</h2>
+    <a href="/admin/appointments" class="btn btn-outline btn-sm">View All</a>
+  </div>
+  <% if (recentAppointments.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentAppointments.forEach(appt => { %>
+            <tr>
+              <td><%= appt.doctor ? appt.doctor.name : 'N/A' %></td>
+              <td><%= appt.patient ? appt.patient.name : 'N/A' %></td>
+              <td><%= appt.appointmentDateTime ? new Date(appt.appointmentDateTime).toLocaleString() : 'N/A' %></td>
+              <td><span class="badge badge-<%= appt.status %>"><%= appt.status %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No appointments yet.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>

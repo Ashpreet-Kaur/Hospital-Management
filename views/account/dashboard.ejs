@@ -1,0 +1,68 @@
+<%- include('../partials/header', { title: 'My Dashboard' }) %>
+
+<section class="page-header">
+  <h1>Welcome, <%= patient.name %></h1>
+  <p>Track your appointment status, upcoming visits, and appointment history.</p>
+</section>
+
+<section class="section">
+  <div class="section-actions">
+    <a href="/appointments/new" class="btn btn-primary">+ Book New Appointment</a>
+  </div>
+
+  <h2 class="section-title" style="margin-top:0;">Upcoming Appointments</h2>
+  <% if (upcomingAppointments && upcomingAppointments.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% upcomingAppointments.forEach(appt => { %>
+            <tr>
+              <td><%= appt.doctor ? appt.doctor.name : 'N/A' %></td>
+              <td><%= appt.appointmentDateTime ? new Date(appt.appointmentDateTime).toLocaleString() : 'N/A' %></td>
+              <td><span class="badge badge-<%= appt.status %>"><%= appt.status %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No upcoming appointments.</p>
+  <% } %>
+</section>
+
+<section class="section section-alt">
+  <h2 class="section-title" style="margin-top:0;">Previous Appointments</h2>
+  <% if (previousAppointments && previousAppointments.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% previousAppointments.forEach(appt => { %>
+            <tr>
+              <td><%= appt.doctor ? appt.doctor.name : 'N/A' %></td>
+              <td><%= appt.appointmentDateTime ? new Date(appt.appointmentDateTime).toLocaleString() : 'N/A' %></td>
+              <td><span class="badge badge-<%= appt.status %>"><%= appt.status %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No previous appointments yet.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const appointmentsController = require('../controllers/appointmentsController');
+const patientAuth = require('../middleware/patientAuth');
 
 // Route for the new appointment form
-router.get('/new', appointmentsController.getNewAppointmentForm);
+router.get('/new', patientAuth.requirePatientAuth, appointmentsController.getNewAppointmentForm);
 
 // Route for fetching all appointments
 router.get('/', appointmentsController.getAllAppointments);
@@ -12,7 +13,7 @@ router.get('/', appointmentsController.getAllAppointments);
 router.get('/:id', appointmentsController.getAppointmentById);
 
 // Route for creating a new appointment
-router.post('/', appointmentsController.createAppointment);
+router.post('/', patientAuth.requirePatientAuth, appointmentsController.createAppointment);
 
 // Route for updating an appointment
 router.put('/:id', appointmentsController.updateAppointment);

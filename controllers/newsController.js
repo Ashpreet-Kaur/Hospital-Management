@@ -1,93 +1,66 @@
-const News = require('../models/news');
+const { News } = require('../models/index');
 
-// Controller method for fetching all news articles
-exports.getAllNews = (req, res) => {
-  News.find({})
-    .then(news => {
-      res.render('news/index', { title: 'News & Updates', news });
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).render('error', { message: 'An error occurred' });
-    });
+// Fetch all news articles
+exports.getAllNews = async (req, res) => {
+  try {
+    const news = await News.findAll({ order: [['publicationDate', 'DESC']] });
+    res.render('news/index', { title: 'News & Updates', news });
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'An error occurred' });
+  }
 };
 
-// Controller method for fetching a single news article by ID
-exports.getNewsById = (req, res) => {
-  const { id } = req.params;
-
-  News.findById(id)
-    .then(article => {
-      if (!article) {
-        return res.status(404).render('error', { message: 'News article not found' });
-      }
-      res.render('news/show', { title: article.title, article });
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).render('error', { message: 'An error occurred' });
-    });
+// Fetch a single news article by ID
+exports.getNewsById = async (req, res) => {
+  try {
+    const article = await News.findByPk(req.params.id);
+    if (!article) return res.status(404).render('error', { message: 'News article not found' });
+    res.render('news/show', { title: article.title, article });
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'An error occurred' });
+  }
 };
 
-// Controller method for creating a new news article
-exports.createNews = (req, res) => {
-  const { title, description, publicationDate, author, relatedImages } = req.body;
-
-  const newNews = new News({
-    title,
-    description,
-    publicationDate,
-    author,
-    relatedImages
-  });
-
-  newNews.save()
-    .then(news => {
-      res.status(201).json(news);
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
-    });
+// Create a new news article
+exports.createNews = async (req, res) => {
+  try {
+    const { title, description, publicationDate, author, relatedImages } = req.body;
+    const images = Array.isArray(relatedImages)
+      ? relatedImages
+      : relatedImages ? relatedImages.split(',').map(s => s.trim()) : [];
+    await News.create({ title, description, publicationDate, author, relatedImages: images });
+    res.redirect('/news');
+  } catch (err) {
+    console.error(err);
+    res.status(500).render('error', { message: 'An error occurred' });
+  }
 };
 
-// Controller method for updating a news article
-exports.updateNews = (req, res) => {
-  const { id } = req.params;
-  const { title, description, publicationDate, author, relatedImages } = req.body;
-
-  News.findByIdAndUpdate(id, {
-    title,
-    description,
-    publicationDate,
-    author,
-    relatedImages
-  }, { new: true })
-    .then(news => {
-      if (!news) {
-        return res.status(404).json({ message: 'News article not found' });
-      }
-      res.json(news);
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
-    });
+// Update a news article
+exports.updateNews = async (req, res) => {
+  try {
+    const { title, description, publicationDate, author, relatedImages } = req.body;
+    const [updated] = await News.update(
+      { title, description, publicationDate, author, relatedImages },
+      { where: { id: req.params.id } }
+    );
+    if (!updated) return res.status(404).json({ message: 'News article not found' });
+    res.json({ message: 'News article updated' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('An error occurred');
+  }
 };
 
-// Controller method for deleting a news article
-exports.deleteNews = (req, res) => {
-  const { id } = req.params;
-
-  News.findByIdAndRemove(id)
-    .then(news => {
-      if (!news) {
-        return res.status(404).json({ message: 'News article not found' });
-      }
-      res.json({ message: 'News article deleted successfully' });
-    })
-    .catch(err => {
-      console.error(err);
-      res.status(500).send('An error occurred');
-    });
+// Delete a news article
+exports.deleteNews = async (req, res) => {
+  try {
+    await News.destroy({ where: { id: req.params.id } });
+    res.json({ message: 'News article deleted successfully' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('An error occurred');
+  }
 };

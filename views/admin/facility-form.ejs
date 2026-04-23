@@ -1,0 +1,52 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2><%= facility ? 'Edit Facility' : 'Add Facility' %></h2>
+    <a href="/admin/facilities" class="btn btn-outline">&#8592; Back to Facilities</a>
+  </div>
+  <div class="form-card">
+    <form action="<%= action %>" method="POST">
+      <div class="form-group">
+        <label for="name">Facility Name *</label>
+        <input type="text" id="name" name="name" value="<%= facility ? facility.name : '' %>" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location"
+            value="<%= facility ? facility.location || '' : '' %>"
+            placeholder="e.g. Building A, Floor 2" />
+        </div>
+        <div class="form-group">
+          <label for="capacity">Capacity</label>
+          <input type="number" id="capacity" name="capacity" min="0"
+            value="<%= facility ? facility.capacity || '' : '' %>" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="imageUrl">Image URL</label>
+        <input type="text" id="imageUrl" name="imageUrl"
+          value="<%= facility ? facility.imageUrl || '' : '' %>"
+          placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4"
+          placeholder="Describe this facility..."><%= facility ? facility.description || '' : '' %></textarea>
+      </div>
+      <div class="form-group form-group-checkbox">
+        <label>
+          <input type="checkbox" name="available" <%= facility && facility.available ? 'checked' : (!facility ? 'checked' : '') %> />
+          Available
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= facility ? 'Update Facility' : 'Add Facility' %></button>
+        <a href="/admin/facilities" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/adminFooter') %>

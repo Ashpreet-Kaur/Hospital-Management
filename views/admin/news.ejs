@@ -1,0 +1,42 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All News Articles</h2>
+    <a href="/admin/news/new" class="btn btn-primary">+ Add Article</a>
+  </div>
+  <% if (news.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Published</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% news.forEach(article => { %>
+            <tr>
+              <td><%= article.title %></td>
+              <td><%= article.author || '—' %></td>
+              <td><%= article.publicationDate ? new Date(article.publicationDate).toLocaleDateString() : '—' %></td>
+              <td class="action-cell">
+                <a href="/news/<%= article.id %>" target="_blank" class="btn btn-outline btn-sm">View</a>
+                <a href="/admin/news/<%= article.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                <form action="/admin/news/<%= article.id %>/delete" method="POST" onsubmit="return confirm('Delete this article?')" style="display:inline">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No news articles found. <a href="/admin/news/new">Publish the first article</a>.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>

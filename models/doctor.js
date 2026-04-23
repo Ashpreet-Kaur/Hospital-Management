@@ -1,27 +1,28 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const doctorSchema = new mongoose.Schema({
+const Doctor = sequelize.define('Doctor', {
   name: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: false,
   },
-  specialties: [{
-    type: String
-  }],
+  specialties: {
+    type: DataTypes.JSON,
+    allowNull: true,
+    defaultValue: [],
+  },
   qualifications: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   experience: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   contactInformation: {
-    type: String,
-    required: true
-  }
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
 });
-
-const Doctor = mongoose.model('Doctor', doctorSchema);
 
 module.exports = Doctor;

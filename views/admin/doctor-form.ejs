@@ -1,0 +1,46 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2><%= doctor ? 'Edit Doctor' : 'Add Doctor' %></h2>
+    <a href="/admin/doctors" class="btn btn-outline">&#8592; Back to Doctors</a>
+  </div>
+  <div class="form-card">
+    <form action="<%= action %>" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" value="<%= doctor ? doctor.name : '' %>" required />
+      </div>
+      <div class="form-group">
+        <label for="specialties">Specialties <span class="form-hint">(comma-separated)</span></label>
+        <input type="text" id="specialties" name="specialties"
+          value="<%= doctor && Array.isArray(doctor.specialties) ? doctor.specialties.join(', ') : (doctor ? doctor.specialties || '' : '') %>"
+          placeholder="e.g. Cardiology, Surgery" />
+      </div>
+      <div class="form-group">
+        <label for="qualifications">Qualifications</label>
+        <input type="text" id="qualifications" name="qualifications"
+          value="<%= doctor ? doctor.qualifications || '' : '' %>"
+          placeholder="e.g. MBBS, MD" />
+      </div>
+      <div class="form-group">
+        <label for="experience">Experience</label>
+        <input type="text" id="experience" name="experience"
+          value="<%= doctor ? doctor.experience || '' : '' %>"
+          placeholder="e.g. 10 years" />
+      </div>
+      <div class="form-group">
+        <label for="contactInformation">Contact Information</label>
+        <input type="text" id="contactInformation" name="contactInformation"
+          value="<%= doctor ? doctor.contactInformation || '' : '' %>"
+          placeholder="Phone or email" />
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= doctor ? 'Update Doctor' : 'Add Doctor' %></button>
+        <a href="/admin/doctors" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/adminFooter') %>

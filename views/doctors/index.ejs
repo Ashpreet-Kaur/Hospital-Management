@@ -1,5 +1,16 @@
 <%- include('../partials/header', { title: 'Our Doctors' }) %>
 
+<%
+  const doctorPhotos = [
+    'https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/6129021/pexels-photo-6129021.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/6749778/pexels-photo-6749778.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/7580252/pexels-photo-7580252.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/7580308/pexels-photo-7580308.jpeg?auto=compress&cs=tinysrgb&w=800',
+  ];
+%>
+
 <section class="page-header">
   <h1>Our Doctors</h1>
   <p>Meet our team of experienced and dedicated medical professionals.</p>
@@ -8,17 +19,17 @@
 <section class="section">
   <% if (doctors && doctors.length > 0) { %>
     <div class="card-grid">
-      <% doctors.forEach(doctor => { %>
+      <% doctors.forEach((doctor, index) => { %>
         <div class="card doctor-card">
-          <div class="doctor-avatar">&#128084;</div>
+          <img class="doctor-photo" src="<%= doctorPhotos[index % doctorPhotos.length] %>" alt="<%= doctor.name %>" />
           <h3><%= doctor.name %></h3>
           <% if (doctor.specialties && doctor.specialties.length > 0) { %>
             <p class="specialty"><%= Array.isArray(doctor.specialties) ? doctor.specialties.join(', ') : doctor.specialties %></p>
           <% } %>
           <% if (doctor.experience) { %>
-            <p class="experience"><%= doctor.experience %> years of experience</p>
+            <p class="experience"><%= doctor.experience %> of experience</p>
           <% } %>
-          <a href="/doctors/<%= doctor._id %>" class="btn btn-outline">View Profile</a>
+          <a href="/doctors/<%= doctor.id %>" class="btn btn-outline">View Profile</a>
         </div>
       <% }) %>
     </div>

@@ -1,10 +1,11 @@
 <%- include('partials/header', { title: 'Welcome' }) %>
 
-<!-- Hero Section -->
 <section class="hero">
-  <div class="hero-text">
-    <h1>Your Health, Our Priority</h1>
-    <p>CarePoint Hospital delivers world-class medical care with compassion. Book an appointment today and experience healthcare excellence.</p>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-kicker">Trusted Care, Modern Medicine</p>
+    <h1>Your Health Journey Starts With the Right Team</h1>
+    <p>CarePoint Hospital combines experienced specialists, advanced diagnostics, and compassionate support to deliver care you can rely on every day.</p>
     <div class="hero-buttons">
       <a href="/appointments/new" class="btn btn-primary">Book Appointment</a>
       <a href="/services" class="btn btn-secondary">Our Services</a>
@@ -12,7 +13,6 @@
   </div>
 </section>
 
-<!-- Stats Section -->
 <section class="stats">
   <div class="stat-card">
     <h2>500+</h2>
@@ -32,12 +32,12 @@
   </div>
 </section>
 
-<!-- Services Preview -->
 <section class="section">
   <h2 class="section-title">Our Services</h2>
+  <p class="section-subtitle">Comprehensive clinical support across diagnostics, treatment, emergency response, and long-term wellness.</p>
   <div class="card-grid">
     <div class="card">
-      <div class="card-icon">&#9829;</div>
+      <div class="card-icon">&#10084;</div>
       <h3>Cardiology</h3>
       <p>Advanced heart care with cutting-edge diagnostics and treatment.</p>
     </div>
@@ -62,16 +62,19 @@
   </div>
 </section>
 
-<!-- Doctors Preview -->
 <section class="section section-alt">
   <h2 class="section-title">Meet Our Doctors</h2>
-  <p class="section-subtitle">Our team of highly qualified specialists is dedicated to your well-being.</p>
+  <p class="section-subtitle">A multidisciplinary team focused on thoughtful, personalized care.</p>
+  <div class="photo-strip">
+    <img src="https://images.pexels.com/photos/8460375/pexels-photo-8460375.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Doctor speaking with patient" />
+    <img src="https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Doctor in hospital hallway" />
+    <img src="https://images.pexels.com/photos/8376293/pexels-photo-8376293.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Medical team in discussion" />
+  </div>
   <div class="text-center">
     <a href="/doctors" class="btn btn-primary">See All Doctors</a>
   </div>
 </section>
 
-<!-- Book Appointment CTA -->
 <section class="cta-section">
   <h2>Ready to Get Started?</h2>
   <p>Schedule your appointment today and take the first step towards better health.</p>

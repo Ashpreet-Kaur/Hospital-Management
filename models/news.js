@@ -1,27 +1,28 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const newsSchema = new mongoose.Schema({
+const News = sequelize.define('News', {
   title: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   description: {
-    type: String,
-    required: true
+    type: DataTypes.TEXT,
+    allowNull: false,
   },
   publicationDate: {
-    type: Date,
-    required: true
+    type: DataTypes.DATE,
+    allowNull: true,
   },
   author: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: true,
   },
-  relatedImages: [{
-    type: String
-  }]
+  relatedImages: {
+    type: DataTypes.JSON,
+    allowNull: true,
+    defaultValue: [],
+  },
 });
-
-const News = mongoose.model('News', newsSchema);
 
 module.exports = News;

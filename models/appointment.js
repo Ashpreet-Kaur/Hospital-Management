@@ -1,28 +1,16 @@
-const mongoose = require('mongoose');
-const { Schema } = mongoose;
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const appointmentSchema = new Schema({
-  doctor: {
-    type: Schema.Types.ObjectId,
-    ref: 'Doctor',
-    required: true
-  },
-  patient: {
-    type: Schema.Types.ObjectId,
-    ref: 'Patient',
-    required: true
-  },
+const Appointment = sequelize.define('Appointment', {
   appointmentDateTime: {
-    type: Date,
-    required: true
+    type: DataTypes.DATE,
+    allowNull: false,
   },
   status: {
-    type: String,
-    enum: ['pending', 'confirmed', 'canceled'],
-    default: 'pending'
-  }
+    type: DataTypes.ENUM('pending', 'confirmed', 'canceled'),
+    defaultValue: 'pending',
+  },
 });
 
-const Appointment = mongoose.model('Appointment', appointmentSchema);
-
+// Associations are set up in models/index.js
 module.exports = Appointment;

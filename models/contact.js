@@ -1,23 +1,23 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const contactSchema = new mongoose.Schema({
+const Contact = sequelize.define('Contact', {
   name: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   email: {
-    type: String,
-    required: true
+    type: DataTypes.STRING,
+    allowNull: false,
   },
   phoneNumber: {
-    type: String
+    type: DataTypes.STRING,
+    allowNull: true,
   },
   message: {
-    type: String,
-    required: true
-  }
+    type: DataTypes.TEXT,
+    allowNull: false,
+  },
 });
-
-const Contact = mongoose.model('Contact', contactSchema);
 
 module.exports = Contact;

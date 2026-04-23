@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' | Admin' : 'Admin Panel' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <a href="/admin">&#43; Admin Panel</a>
+      </div>
+      <nav class="admin-nav">
+        <a href="/admin" class="admin-nav-link">&#128200; Dashboard</a>
+        <a href="/admin/appointments" class="admin-nav-link">&#128197; Appointments</a>
+        <a href="/admin/doctors" class="admin-nav-link">&#128084; Doctors</a>
+        <a href="/admin/patients" class="admin-nav-link">&#128100; Patients</a>
+        <a href="/admin/services" class="admin-nav-link">&#43; Services</a>
+        <a href="/admin/facilities" class="admin-nav-link">&#127973; Facilities</a>
+        <a href="/admin/news" class="admin-nav-link">&#128240; News</a>
+        <a href="/admin/contacts" class="admin-nav-link">&#128140; Contacts</a>
+        <hr class="admin-nav-divider" />
+        <a href="/" class="admin-nav-link" target="_blank">&#127760; View Site</a>
+        <a href="/admin/logout" class="admin-nav-link admin-nav-logout">&#128275; Logout</a>
+      </nav>
+    </aside>
+    <!-- Main content -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1 class="admin-page-title"><%= typeof title !== 'undefined' ? title : 'Admin' %></h1>
+        <span class="admin-user">&#128100; Administrator</span>
+      </header>
+      <div class="admin-content">

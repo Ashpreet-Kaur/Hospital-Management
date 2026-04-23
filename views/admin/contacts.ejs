@@ -1,0 +1,41 @@
+<%- include('partials/adminHeader') %>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>Contact Submissions</h2>
+  </div>
+  <% if (contacts.length > 0) { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Message</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% contacts.forEach(c => { %>
+            <tr>
+              <td><%= c.name %></td>
+              <td><a href="mailto:<%= c.email %>"><%= c.email %></a></td>
+              <td><%= c.phoneNumber || '—' %></td>
+              <td class="message-cell"><%= c.message ? c.message.substring(0, 80) + (c.message.length > 80 ? '...' : '') : '—' %></td>
+              <td>
+                <form action="/admin/contacts/<%= c.id %>/delete" method="POST" onsubmit="return confirm('Delete this message?')">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No contact submissions yet.</p>
+  <% } %>
+</div>
+
+<%- include('partials/adminFooter') %>
